@@ -65,34 +65,69 @@ Penggabungan (Combine): Seluruh panggilan rekursif berbagi satu referensi array 
 
 ---
 
-## 4. Cara Menjalankan Aplikasi
+ ## 4. Cara Menjalankan Web
 
 ### Prasyarat
 * Menggunakan bahasa HTML
 * Menggunakan extensi live server
 * Dibangun menggunakan Visual Studio Code
 
-### Cara Menjalankan web
-1. **Upload file dataset**
+### Cara Menjalankan
+1. **Buka file HTML di browser**
+   Klik kanan file binaryTreeIteratif atau binaryTreeRekursif di file explorer dan pilih opsi buka dengan browser
+
+2. **Upload file dataset**
    Berupa Excel atau CSV
 
-2. **Pilih data yang diambil**
+3. **Pilih data yang diambil**
    Proses Semua Data: Memasukkan seluruh baris kategori dari file ke dalam struktur pohon biner.
 
 Proses Sebagian Data: Memunculkan kolom input angka sehingga pengguna bisa memilih memproses sebagian data saja.
    
-3. **Klik proses dan tampilkan hierarki**
+4. **Klik proses dan tampilkan hierarki**
    Menyusun data kategori dan sub-kategori ke dalam bentuk Balanced Binary Tree lengkap dengan levelnya, lalu menampilkan urutan kunjungan Preorder beserta waktu eksekusinya dalam milidetik (ms).
 
-4. **Cari di kolom pencarian navigasi katalog**
-   Menelusuri pohon biner menggunakan algoritma Preorder untuk mencari kategori atau sub-kategori tertentu berdasarkan kata kunci (misalnya "Sewing", "Art", "Jewelry"), lalu menampilkan ID, level hierarki (ROOT atau Lv.1, Lv.2, dst.), dan nama kategorinya.
+5. **Cari di kolom pencarian navigasi katalog**
+   Menelusuri pohon biner menggunakan algoritma Preorder untuk mencari kategori atau sub-kategori tertentu, lalu menampilkan ID, level hierarki (ROOT atau Lv.1, Lv.2, dst.), dan nama kategorinya.
 
-5. **Klik Benchmark**
+6. **Klik Benchmark**
    Menguji waktu eksekusi algoritma pada 6 skala ukuran masukan: n = 100, 1.000, 5.000, 10.000, 50.000, dan 100.000 node, lalu menampilkan hasilnya ke dalam tabel, kartu statistik (Waktu Tercepat & Waktu Terlama), serta grafik garis
 
-6. **Klik Simulasi**
+7. **Klik Simulasi**
    Animasi pohon biner mini (7 node) yang menyala satu per satu secara berurutan mengikuti pola Node → Left → Right untuk memperlihatkan cara kerja traversal preorder secara visual.
 
-7. **Ekspor hasil running time**
+8. **Ekspor hasil running time**
 Mengunduh hasil tabel waktu eksekusi ke dalam file CSV
+
+## 5. Screenshot
+<img width="959" height="502" alt="image" src="https://github.com/user-attachments/assets/430ff791-c004-4385-b167-ec11470b253f" />
+Klik kanan file binaryTreeIteratif atau binaryTreeRekursif di file explorer dan pilih opsi buka dengan browser
+
+<img width="552" height="422" alt="image" src="https://github.com/user-attachments/assets/1f8bb34e-93e3-48ad-8fbf-8f25bae868fd" />
+Upload file dataset
+
+<img width="947" height="439" alt="image" src="https://github.com/user-attachments/assets/5495c7e8-60e8-423f-8d39-810e74b2062f" />
+<img width="945" height="436" alt="image" src="https://github.com/user-attachments/assets/eee793b4-8980-4ec2-bd50-d445c05e8aa0" />
+Pilih data yang diambil
+
+<img width="737" height="416" alt="image" src="https://github.com/user-attachments/assets/94b289e8-a6e8-4380-8bba-c5330a21a369" />
+menampilkan urutan kunjungan Preorder beserta waktu eksekusinya dalam milidetik (ms).
+
+<img width="734" height="406" alt="image" src="https://github.com/user-attachments/assets/ce43cbab-9963-46b7-ac2b-2e0efee1ae0c" />
+<img width="731" height="414" alt="image" src="https://github.com/user-attachments/assets/17f75dc2-950e-44c6-a892-1a99076a994c" />
+Menguji waktu eksekusi algoritma pada 6 skala ukuran masukan: n = 100, 1.000, 5.000, 10.000, 50.000, dan 100.000 node, lalu menampilkan hasilnya ke dalam tabel, kartu statistik (Waktu Tercepat & Waktu Terlama), serta grafik garis
+Animasi pohon biner mini
+
+<img width="843" height="436" alt="image" src="https://github.com/user-attachments/assets/73a52fff-b7dc-4594-aca1-629822bf7335" />
+<img width="428" height="299" alt="image" src="https://github.com/user-attachments/assets/31b922ab-8839-49bf-afd3-8cc02d0c5cfd" />
+Mengunduh hasil tabel waktu eksekusi ke dalam file CSV
+
+## 6. Perbandingan Running Time
+Iteratif
+<img width="748" height="302" alt="image" src="https://github.com/user-attachments/assets/7f1cf1f8-eb41-4afb-a5e1-ba765fe942c1" />
+<img width="734" height="279" alt="image" src="https://github.com/user-attachments/assets/e833e4a5-98d8-4d5b-aa26-0ac2a7878fb2" />
+
+Rekursif
+<img width="731" height="489" alt="image" src="https://github.com/user-attachments/assets/896228a4-08aa-4ffd-8e57-6371a010d1aa" />
+<img width="734" height="245" alt="image" src="https://github.com/user-attachments/assets/df87b5f2-a28f-42c7-982e-64873056f33d" />
 

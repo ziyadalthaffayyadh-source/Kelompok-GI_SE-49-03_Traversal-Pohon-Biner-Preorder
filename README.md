@@ -31,7 +31,7 @@ Menyusun struktur hierarki kategori dan sub-kategori produk sebagai pohon biner 
 ### 3.1 Algoritma Iteratif: `binaryTreeIteratif`
 * **Alur Kerja:** 
 
-Cek apakah root === null; jika ya, langsung kembalikan array kosong [].
+Cek apakah root == null; jika ya, langsung kembalikan array kosong.
 
 Inisialisasi array result untuk menampung urutan node yang dikunjungi, serta struktur data Stack eksplisit (const stack = [root]) yang diisi node akar (root).
 
@@ -62,8 +62,6 @@ Pemecahan (Divide): Masalah besar (menelusuri seluruh pohon kategori Amazon beru
 
 Penggabungan (Combine): Seluruh panggilan rekursif berbagi satu referensi array result yang sama. Setiap kali sebuah node dikunjungi, nilainya langsung ditambahkan (push) ke result. Karena eksekusinya mengikuti urutan Node → Left → Right, gabungan seluruh kunjungan tersebut otomatis membentuk daftar navigasi Preorder yang utuh tanpa memerlukan tahap merge tambahan.
 * **Relevansi dengan Studi Kasus:** Representasi Hierarki yang Alami: Struktur kategori dan sub-kategori Amazon (amazon_categories.csv) bersifat hierarkis—sebuah kategori memiliki sub-kategori yang bentuknya serupa dengan pohon induknya. Pendekatan rekursif mencerminkan sifat hierarki tersebut secara langsung sehingga kode jauh lebih ringkas, mudah dibaca, dan mudah dirawat untuk keperluan pencetakan struktur katalog maupun export hierarki top-down.Efisien pada Pohon Seimbang: Ketika pohon dibangun secara seimbang (balanced binary tree), tinggi pohon hanya $O(\log n)$, sehingga kedalaman call stack tetap sangat kecil dan aman bahkan pada skala n = 100.000.
-
-*(Catatan: Kedua algoritma diimplementasikan secara mandiri di folder `src/` tanpa menggunakan fungsi bawaan bahasa pemrograman atau pustaka pihak ketiga untuk proses inti algoritma.)*
 
 ---
 

@@ -66,14 +66,33 @@ Penggabungan (Combine): Seluruh panggilan rekursif berbagi satu referensi array 
 ---
 
 ## 4. Cara Menjalankan Aplikasi
-Aplikasi ini berjalan secara lokal (*localhost*) dan tidak mewajibkan *deployment* ke server publik.
 
 ### Prasyarat
-* [Sebutkan bahasa/runtime/framework yang digunakan, contoh: Python 3.x / Node.js / Browser modern]
-* [Sebutkan dependensi tambahan jika ada, atau tulis "Tidak ada dependensi eksternal" jika memakai HTML/CSS/JS murni]
+* Menggunakan bahasa HTML
+* Menggunakan extensi live server
+* Dibangun menggunakan Visual Studio Code
 
-### Langkah Instalasi & Menjalankan Secara Lokal
-1. **Clone repositori:**
-   ```bash
-   git clone [URL_REPOSITORI_GITHUB_KALIAN]
-   cd [NAMA_REPO]
+### Cara Menjalankan web
+1. **Upload file dataset**
+   Berupa Excel atau CSV
+
+2. **Pilih data yang diambil**
+   Proses Semua Data: Memasukkan seluruh baris kategori dari file ke dalam struktur pohon biner.
+
+Proses Sebagian Data: Memunculkan kolom input angka sehingga pengguna bisa memilih memproses sebagian data saja.
+   
+3. **Klik proses dan tampilkan hierarki**
+   Menyusun data kategori dan sub-kategori ke dalam bentuk Balanced Binary Tree lengkap dengan levelnya, lalu menampilkan urutan kunjungan Preorder beserta waktu eksekusinya dalam milidetik (ms).
+
+4. **Cari di kolom pencarian navigasi katalog**
+   Menelusuri pohon biner menggunakan algoritma Preorder untuk mencari kategori atau sub-kategori tertentu berdasarkan kata kunci (misalnya "Sewing", "Art", "Jewelry"), lalu menampilkan ID, level hierarki (ROOT atau Lv.1, Lv.2, dst.), dan nama kategorinya.
+
+5. **Klik Benchmark**
+   Menguji waktu eksekusi algoritma pada 6 skala ukuran masukan: n = 100, 1.000, 5.000, 10.000, 50.000, dan 100.000 node, lalu menampilkan hasilnya ke dalam tabel, kartu statistik (Waktu Tercepat & Waktu Terlama), serta grafik garis
+
+6. **Klik Simulasi**
+   Animasi pohon biner mini (7 node) yang menyala satu per satu secara berurutan mengikuti pola Node → Left → Right untuk memperlihatkan cara kerja traversal preorder secara visual.
+
+7. **Ekspor hasil running time**
+Mengunduh hasil tabel waktu eksekusi ke dalam file CSV
+

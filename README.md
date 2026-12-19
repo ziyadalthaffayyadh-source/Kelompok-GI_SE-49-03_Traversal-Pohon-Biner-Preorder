@@ -9,9 +9,9 @@
 ## 1. Anggota Kelompok
 | NIM | Nama Lengkap |
 | :--- | :--- |
-| `103022500080` | `[Muhammad Rayhan Auliaurrahman Nugroho]` |
-| `103022500062` | `[Ziyad Althaf Fayyadh]` |
-| `103022530023` | `[Ravael Imanuel Herman]` |
+| `103022500080` | `Muhammad Rayhan Auliaurrahman Nugroho` |
+| `103022500062` | `Ziyad Althaf Fayyadh` |
+| `103022530023` | `Ravael Imanuel Herman` |
 
 ---
 

@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>binaryTreeIteratif — Navigasi Katalog Amazon</title>
+    <!-- Library untuk membaca file Excel (.xlsx / .xls) dan CSV -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --bg: #070b14;
+            --card: rgba(15, 23, 42, 0.72);
+            --border: rgba(56, 189, 248, 0.25);
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #0f172a 0%, var(--bg) 60%);
+            color: var(--text); margin: 0; padding: 24px 16px; min-height: 100vh; overflow-x: hidden;
+        }
+        #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .container {
+            position: relative; z-index: 1; max-width: 980px; margin: auto;
+            background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            padding: 28px; border-radius: 18px; border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(56,189,248,0.08);
+        }
+        .badge {
+            display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            background: rgba(56,189,248,0.15); color: var(--accent); border: 1px solid var(--border); margin-bottom: 10px;
+        }
+        h1 { font-size: 1.7rem; margin: 0; color: #f8fafc; }
+        p.subtitle { color: var(--muted); margin: 6px 0 18px; font-size: 0.9rem; line-height: 1.5; }
+        code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px; color: var(--accent); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .stat-card {
+            background: rgba(2,6,23,0.55); border: 1px solid rgba(148,163,184,0.15);
+            border-radius: 12px; padding: 14px; transition: 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-value { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+            padding: 14px; background: rgba(2,6,23,0.5); border-radius: 12px; border: 1px solid rgba(148,163,184,0.18);
+        }
+        .file-label {
+            display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 8px;
+            background: rgba(255,255,255,0.06); border: 1px dashed rgba(148,163,184,0.4);
+            cursor: pointer; font-size: 0.88rem; color: var(--text); transition: 0.2s;
+        }
+        .file-label:hover { border-color: var(--accent); color: var(--accent); }
+        input[type="file"] { display: none; }
+        input[type="text"], input[type="number"], select {
+            padding: 9px 12px; border-radius: 8px;
+            border: 1px solid rgba(148,163,184,0.3); background: rgba(2,6,23,0.75); color: var(--text); font-size: 0.88rem;
+        }
+        input[type="text"] { flex: 1; min-width: 200px; }
+        input[type="number"] { width: 110px; }
+        input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+        button {
+            background: linear-gradient(135deg, #0284c7, #38bdf8); color: #020617;
+            border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.86rem; transition: 0.15s;
+        }
+        button:hover { transform: translateY(-1px); box-shadow: 0 0 16px var(--accent-glow); }
+        button.secondary { background: rgba(129,140,248,0.18); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.35); }
+        button.ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid rgba(148,163,184,0.25); }
+
+        #status { font-size: 0.86rem; color: var(--muted); margin: 4px 0 12px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; border-radius: 10px; overflow: hidden; }
+        th, td { border-bottom: 1px solid rgba(148,163,184,0.15); padding: 10px; text-align: center; font-size: 0.9rem; }
+        th { background: rgba(56,189,248,0.12); color: var(--accent); }
+
+        .panel-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: 20px; }
+        @media (max-width: 780px) { .panel-grid { grid-template-columns: 1fr; } }
+        .panel { background: rgba(2,6,23,0.6); border: 1px solid rgba(148,163,184,0.18); border-radius: 12px; padding: 14px; }
+        .panel h3 { margin: 0 0 10px; font-size: 0.92rem; color: #f1f5f9; }
+        canvas.widget { width: 100%; height: 250px; display: block; border-radius: 8px; }
+
+        .catalog-box {
+            margin-top: 18px; background: #020617; color: #7dd3fc; padding: 14px; border-radius: 10px;
+            border: 1px solid rgba(56,189,248,0.22); font-family: 'Cascadia Code', Consolas, monospace;
+            font-size: 0.82rem; max-height: 280px; overflow-y: auto; line-height: 1.6;
+        }
+        .tree-line { white-space: pre; }
+        .hit { color: #fde047; font-weight: 700; }
+    </style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+    <span class="badge">● Iterative Stack • Hierarki Katalog Amazon</span>
+    <h1>Navigasi Katalog Produk — Preorder ITERATIF</h1>
+    <p class="subtitle">
+        File: <code>binaryTreeIteratif.html</code> | Dataset: <strong>Amazon Products Dataset 2023</strong> (<code>.csv</code> / <code>.xlsx</code> / <code>.xls</code>)<br>
+        Tujuan: Menyusun hierarki <em>Kategori &amp; Sub-Kategori</em> sebagai pohon biner, lalu menelusurinya (Node → Left → Right) untuk navigasi katalog.
+    </p>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total di File</div><div class="stat-value" id="statBase">10 node</div></div>
+        <div class="stat-card"><div class="stat-label">Diproses Saat Ini</div><div class="stat-value" id="statSelected">10 node</div></div>
+        <div class="stat-card"><div class="stat-label">Waktu Tercepat</div><div class="stat-value" id="statMin">—</div></div>
+        <div class="stat-card"><div class="stat-label">Waktu Terlama</div><div class="stat-value" id="statMax">—</div></div>
+    </div>
+
+    <div class="controls">
+        <label class="file-label" for="dataFile">
+            📁 Upload Excel / CSV
+            <input type="file" id="dataFile" accept=".csv,.xlsx,.xls">
+        </label>
+        <select id="processMode" onchange="toggleCustomLimit()">
+            <option value="all">Proses Semua Data</option>
+            <option value="partial">Proses Sebagian Data</option>
+        </select>
+        <input type="number" id="customLimit" min="1" value="50" style="display:none;" placeholder="Jumlah">
+        <button onclick="showHierarchy()">🗂️ Proses &amp; Tampilkan Hierarki</button>
+        <button onclick="runBenchmark()">⚡ Benchmark (100–100k)</button>
+        <button class="secondary" onclick="animateTree()">🌳 Simulasi</button>
+        <button class="ghost" onclick="exportCSV()">⬇️ Export CSV</button>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Cari kategori/sub-kategori di data yang dipilih (misal: Sewing, Art, Jewelry)...">
+        <button class="ghost" onclick="navigateCatalog()">🔍 Navigasi Katalog</button>
+    </div>
+
+    <p id="status">Status: Siap dijalankan dengan sampel bawaan (upload file Excel/CSV untuk membaca seluruh data).</p>
+
+    <table>
+        <thead>
+            <tr><th>Ukuran Masukan (n)</th><th>Running Time Preorder Iteratif (ms)</th></tr>
+        </thead>
+        <tbody id="resultTable">
+            <tr><td colspan="2" style="color:var(--muted);">Klik <strong>Benchmark (100–100k)</strong> untuk memulai pengujian.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="panel-grid">
+        <div class="panel">
+            <h3>📈 Grafik Running Time (Iteratif)</h3>
+            <canvas id="chartCanvas" class="widget" width="520" height="250"></canvas>
+        </div>
+        <div class="panel">
+            <h3>🌳 Visualizer Preorder (Stack)</h3>
+            <canvas id="treeCanvas" class="widget" width="360" height="250"></canvas>
+        </div>
+    </div>
+
+    <div class="catalog-box" id="catalogBox">&gt; Pilih mode "Proses Semua Data" atau "Proses Sebagian Data", lalu klik "Proses &amp; Tampilkan Hierarki"...</div>
+</div>
+
+<script>
+// === Background Partikel ===
+(function initBg() {
+    const c = document.getElementById('bgCanvas'), ctx = c.getContext('2d');
+    let w, h, nodes = [];
+    function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+    for (let i = 0; i < 45; i++) nodes.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4, r: Math.random()*2+1 });
+    (function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i]; a.x += a.vx; a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1; if (a.y < 0 || a.y > h) a.vy *= -1;
+            ctx.fillStyle = 'rgba(56,189,248,0.5)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI*2); ctx.fill();
+            for (let j = i+1; j < nodes.length; j++) {
+                const b = nodes[j], d = Math.hypot(a.x-b.x, a.y-b.y);
+                if (d < 130) { ctx.strokeStyle = `rgba(56,189,248,${(1-d/130)*0.15})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+            }
+        }
+        requestAnimationFrame(loop);
+    })();
+})();
+
+// === Struktur Node Hierarki Kategori (Binary Tree) ===
+class TreeNode {
+    constructor(id, name, level = 0) {
+        this.id = id; this.name = name; this.level = level;
+        this.left = null; this.right = null;
+    }
+}
+
+function buildCategoryTree(data, start, end, level = 0) {
+    if (start > end) return null;
+    const mid = Math.floor((start + end) / 2);
+    const node = new TreeNode(data[mid].id, data[mid].category_name, level);
+    node.left = buildCategoryTree(data, start, mid - 1, level + 1);
+    node.right = buildCategoryTree(data, mid + 1, end, level + 1);
+    return node;
+}
+
+// Preorder Traversal ITERATIF (Node -> Left -> Right) menggunakan Stack
+function preorderIterative(root) {
+    if (root === null) return [];
+    const result = [];
+    const stack = [root];
+    while (stack.length > 0) {
+        const current = stack.pop();
+        result.push(current);
+        if (current.right !== null) stack.push(current.right);
+        if (current.left !== null) stack.push(current.left);
+    }
+    return result;
+}
+
+let baseDataset = [
+    {id: 1, category_name: "Beading & Jewelry Making"},
+    {id: 2, category_name: "Fabric Decorating"},
+    {id: 3, category_name: "Knitting & Crochet Supplies"},
+    {id: 4, category_name: "Printmaking Supplies"},
+    {id: 5, category_name: "Scrapbooking & Stamping Supplies"},
+    {id: 6, category_name: "Sewing Products"},
+    {id: 7, category_name: "Craft & Hobby Fabric"},
+    {id: 8, category_name: "Needlework Supplies"},
+    {id: 9, category_name: "Arts, Crafts & Sewing Storage"},
+    {id: 10, category_name: "Painting, Drawing & Art Supplies"}
+];
+let lastResults = [];
+
+function toggleCustomLimit() {
+    const mode = document.getElementById('processMode').value;
+    document.getElementById('customLimit').style.display = mode === 'partial' ? 'inline-block' : 'none';
+    updateSelectedCount();
+}
+
+function getSelectedDataset() {
+    const mode = document.getElementById('processMode').value;
+    if (mode === 'all') return baseDataset;
+    const limit = Math.max(1, Math.min(baseDataset.length, parseInt(document.getElementById('customLimit').value, 10) || 1));
+    return baseDataset.slice(0, limit);
+}
+
+function updateSelectedCount() {
+    const sel = getSelectedDataset();
+    document.getElementById('statSelected').innerText = `${sel.length} node`;
+}
+document.getElementById('customLimit').addEventListener('input', updateSelectedCount);
+
+// Membaca keseluruhan file Excel (.xlsx/.xls) atau CSV (.csv) menggunakan SheetJS
+document.getElementById('dataFile').addEventListener('change', function(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const data = new Uint8Array(event.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+        const parsed = rows.map((row, idx) => {
+            const keys = Object.keys(row);
+            const idVal = row.id ?? row.ID ?? row[keys[0]] ?? (idx + 1);
+            const nameVal = row.category_name ?? row.name ?? row[keys[1]] ?? row[keys[0]];
+            return { id: idVal, category_name: String(nameVal).trim() };
+        }).filter(item => item.category_name !== '');
+
+        if (parsed.length > 0) {
+            baseDataset = parsed;
+            document.getElementById('statBase').innerText = `${baseDataset.length} node`;
+            document.getElementById('customLimit').max = baseDataset.length;
+            updateSelectedCount();
+            document.getElementById('status').innerText = `Status: Berhasil memuat seluruh ${baseDataset.length} baris dari "${file.name}".`;
+        }
+    };
+    reader.readAsArrayBuffer(file);
+});
+
+function generateDataset(n) {
+    const source = getSelectedDataset();
+    const arr = new Array(n), len = source.length;
+    for (let i = 0; i < n; i++) arr[i] = { id: i + 1, category_name: source[i % len].category_name };
+    return arr;
+}
+
+function showHierarchy() {
+    const selected = getSelectedDataset();
+    updateSelectedCount();
+    const root = buildCategoryTree(selected, 0, selected.length - 1, 0);
+    const t0 = performance.now();
+    const nodes = preorderIterative(root);
+    const t1 = performance.now();
+
+    const lines = nodes.map(n => {
+        const indent = '  '.repeat(Math.min(n.level, 8));
+        const tag = n.level === 0 ? '[ROOT KATEGORI]' : `[Sub-Kat Lv.${n.level}]`;
+        return `<div class="tree-line">${indent}├─ ${tag} #${n.id} ${n.name}</div>`;
+    });
+    document.getElementById('catalogBox').innerHTML =
+        `<strong>&gt; Memproses ${nodes.length} dari ${baseDataset.length} kategori (Preorder Iteratif, waktu: ${(t1-t0).toFixed(4)} ms):</strong>\n` + lines.join('');
+}
+
+function navigateCatalog() {
+    const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+    const selected = getSelectedDataset();
+    const root = buildCategoryTree(selected, 0, selected.length - 1, 0);
+    const nodes = preorderIterative(root);
+    if (!keyword) { showHierarchy(); return; }
+
+    const matches = nodes.filter(n => n.name.toLowerCase().includes(keyword));
+    if (matches.length === 0) {
+        document.getElementById('catalogBox').innerHTML = `&gt; Kategori "<strong>${keyword}</strong>" tidak ditemukan di ${selected.length} data yang dipilih.`;
+        return;
+    }
+    const html = matches.map(n => {
+        const tag = n.level === 0 ? 'ROOT' : `Lv.${n.level}`;
+        return `<div class="tree-line">• [${tag}] #${n.id} <span class="hit">${n.name}</span></div>`;
+    }).join('');
+    document.getElementById('catalogBox').innerHTML =
+        `<strong>&gt; Ditemukan ${matches.length} kategori untuk "${keyword}" (dari ${selected.length} data):</strong><br>${html}`;
+}
+
+function runBenchmark() {
+    const sizes = [100, 1000, 5000, 10000, 50000, 100000];
+    const tbody = document.getElementById('resultTable'); tbody.innerHTML = '';
+    const times = []; lastResults = [];
+
+    for (const n of sizes) {
+        const data = generateDataset(n);
+        const root = buildCategoryTree(data, 0, data.length - 1, 0);
+        const t0 = performance.now();
+        preorderIterative(root);
+        const t1 = performance.now();
+        const elapsed = t1 - t0;
+        times.push(elapsed); lastResults.push({ n, ms: elapsed });
+        tbody.innerHTML += `<tr><td>${n.toLocaleString('id-ID')}</td><td><strong>${elapsed.toFixed(4)}</strong></td></tr>`;
+    }
+
+    const min = Math.min(...times), max = Math.max(...times);
+    document.getElementById('statMin').innerText = `${min.toFixed(4)} ms`;
+    document.getElementById('statMax').innerText = `${max.toFixed(4)} ms`;
+    document.getElementById('status').innerText = `Status: Benchmark selesai menggunakan basis ${getSelectedDataset().length} data.`;
+    drawChart(sizes, times, 'Preorder Iteratif', '#38bdf8');
+}
+
+function exportCSV() {
+    if (!lastResults.length) return alert('Jalankan benchmark dulu.');
+    let csv = 'n,preorder_iteratif_ms\n';
+    lastResults.forEach(r => csv += `${r.n},${r.ms.toFixed(6)}\n`);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'hasil_preorder_iteratif.csv'; a.click();
+}
+
+function drawChart(labels, data, labelName, color) {
+    const canvas = document.getElementById('chartCanvas'), ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height; ctx.clearRect(0, 0, w, h);
+    const padL = 60, padR = 20, padT = 30, padB = 36, maxVal = Math.max(...data, 0.1) * 1.15;
+    ctx.strokeStyle = 'rgba(148,163,184,0.15)';
+    for (let i = 0; i <= 4; i++) {
+        const y = padT + (h - padT - padB) * (i / 4);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+        ctx.fillText((maxVal * (1 - i / 4)).toFixed(2) + ' ms', 6, y + 4);
+    }
+    const stepX = (w - padL - padR) / (labels.length - 1);
+    labels.forEach((lbl, i) => { ctx.fillStyle = '#94a3b8'; ctx.fillText(lbl >= 1000 ? (lbl/1000)+'k' : lbl, padL + i*stepX - 8, h - padB + 18); });
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+    data.forEach((v, i) => { const x = padL + i*stepX, y = padT + (h-padT-padB)*(1-v/maxVal); i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y); });
+    ctx.stroke();
+    ctx.fillStyle = color;
+    data.forEach((v, i) => { const x = padL + i*stepX, y = padT + (h-padT-padB)*(1-v/maxVal); ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fill(); });
+    ctx.fillRect(padL, 8, 14, 8); ctx.fillStyle = '#f1f5f9'; ctx.fillText(labelName, padL + 20, 16);
+}
+
+const vizNodes = [
+    { id: 'Root', x: 180, y: 42, l: 1, r: 2 },
+    { id: 'Cat A', x: 96, y: 120, l: 3, r: 4 },
+    { id: 'Cat B', x: 264, y: 120, l: 5, r: 6 },
+    { id: 'Sub 1', x: 52, y: 204 }, { id: 'Sub 2', x: 140, y: 204 },
+    { id: 'Sub 3', x: 220, y: 204 }, { id: 'Sub 4', x: 308, y: 204 }
+];
+const vizOrder = [0, 1, 3, 4, 2, 5, 6];
+function drawTreeViz(activeIdx = -1, visitedSet = new Set()) {
+    const c = document.getElementById('treeCanvas'), ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 2;
+    vizNodes.forEach(n => {
+        if (n.l !== undefined) { ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(vizNodes[n.l].x, vizNodes[n.l].y); ctx.stroke(); }
+        if (n.r !== undefined) { ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(vizNodes[n.r].x, vizNodes[n.r].y); ctx.stroke(); }
+    });
+    vizNodes.forEach((n, i) => {
+        const isActive = i === activeIdx, isVisited = visitedSet.has(i);
+        ctx.beginPath(); ctx.arc(n.x, n.y, isActive ? 24 : 20, 0, Math.PI*2);
+        ctx.fillStyle = isActive ? '#38bdf8' : isVisited ? '#0284c7' : '#0f172a'; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = isActive ? '#e0f2fe' : '#38bdf8'; ctx.stroke();
+        ctx.fillStyle = isActive ? '#020617' : '#f8fafc'; ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n.id, n.x, n.y);
+    });
+}
+drawTreeViz();
+let animTimer = null;
+function animateTree() {
+    clearInterval(animTimer); let step = 0; const visited = new Set(), log = [];
+    animTimer = setInterval(() => {
+        if (step >= vizOrder.length) { clearInterval(animTimer); drawTreeViz(-1, visited); return; }
+        const idx = vizOrder[step]; visited.add(idx); log.push(vizNodes[idx].id);
+        drawTreeViz(idx, visited);
+        document.getElementById('catalogBox').innerHTML = `&gt; <strong>Simulasi Navigasi Preorder (Iteratif Stack):</strong> ${log.join(' → ')}`;
+        step++;
+    }, 600);
+}
+</script>
+</body>
+</html>

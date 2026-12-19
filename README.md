@@ -100,27 +100,59 @@ Proses Sebagian Data: Memunculkan kolom input angka sehingga pengguna bisa memil
 Mengunduh hasil tabel waktu eksekusi ke dalam file CSV
 
 ## 5. Screenshot
-<img width="959" height="502" alt="image" src="https://github.com/user-attachments/assets/430ff791-c004-4385-b167-ec11470b253f" />
-Klik kanan file binaryTreeIteratif atau binaryTreeRekursif di file explorer dan pilih opsi buka dengan browser
 
-<img width="552" height="422" alt="image" src="https://github.com/user-attachments/assets/1f8bb34e-93e3-48ad-8fbf-8f25bae868fd" />
-Upload file dataset
+### 1. Membuka Aplikasi di Browser
+Klik kanan file `binaryTreeIteratif.html` atau `binaryTreeRekursif.html` di File Explorer, lalu pilih **Open with** browser.
 
-<img width="947" height="439" alt="image" src="https://github.com/user-attachments/assets/5495c7e8-60e8-423f-8d39-810e74b2062f" />
-<img width="945" height="436" alt="image" src="https://github.com/user-attachments/assets/eee793b4-8980-4ec2-bd50-d445c05e8aa0" />
-Pilih data yang diambil
+<p align="center">
+  <img width="750" alt="Membuka file di browser" src="https://github.com/user-attachments/assets/430ff791-c004-4385-b167-ec11470b253f" />
+</p>
 
-<img width="737" height="416" alt="image" src="https://github.com/user-attachments/assets/94b289e8-a6e8-4380-8bba-c5330a21a369" />
-menampilkan urutan kunjungan Preorder beserta waktu eksekusinya dalam milidetik (ms).
+---
 
-<img width="734" height="406" alt="image" src="https://github.com/user-attachments/assets/ce43cbab-9963-46b7-ac2b-2e0efee1ae0c" />
-<img width="731" height="414" alt="image" src="https://github.com/user-attachments/assets/17f75dc2-950e-44c6-a892-1a99076a994c" />
-Menguji waktu eksekusi algoritma pada 6 skala ukuran masukan: n = 100, 1.000, 5.000, 10.000, 50.000, dan 100.000 node, lalu menampilkan hasilnya ke dalam tabel, kartu statistik (Waktu Tercepat & Waktu Terlama), serta grafik garis
-Animasi pohon biner mini
+### 2. Upload File Dataset (`amazon_categories.csv` / `.xlsx`)
+Klik tombol **Upload Excel / CSV** dan pilih file dataset kategori Amazon.
 
-<img width="843" height="436" alt="image" src="https://github.com/user-attachments/assets/73a52fff-b7dc-4594-aca1-629822bf7335" />
-<img width="428" height="299" alt="image" src="https://github.com/user-attachments/assets/31b922ab-8839-49bf-afd3-8cc02d0c5cfd" />
-Mengunduh hasil tabel waktu eksekusi ke dalam file CSV
+<p align="center">
+  <img width="600" alt="Upload file dataset" src="https://github.com/user-attachments/assets/1f8bb34e-93e3-48ad-8fbf-8f25bae868fd" />
+</p>
+
+---
+
+### 3. Memilih Jumlah Data yang Diproses
+Pilih mode **Proses Semua Data** untuk memproses seluruh baris dataset, atau **Proses Sebagian Data** untuk menentukan jumlah tertentu.
+
+| Mode Proses Semua Data | Mode Proses Sebagian Data |
+| :---: | :---: |
+| <img width="420" alt="Proses semua data" src="https://github.com/user-attachments/assets/5495c7e8-60e8-423f-8d39-810e74b2062f" /> | <img width="420" alt="Proses sebagian data" src="https://github.com/user-attachments/assets/eee793b4-8980-4ec2-bd50-d445c05e8aa0" /> |
+
+---
+
+### 4. Menampilkan Hierarki Katalog Produk (Preorder Traversal)
+Menampilkan urutan kunjungan Preorder (**Node → Left → Right**) beserta kedalaman level kategori dan waktu eksekusinya dalam milidetik (`ms`).
+
+<p align="center">
+  <img width="750" alt="Hierarki Katalog Produk" src="https://github.com/user-attachments/assets/94b289e8-a6e8-4380-8bba-c5330a21a369" />
+</p>
+
+---
+
+### 5. Pengujian Benchmark & Simulasi Visual Pohon Biner
+* **Benchmark:** Menguji waktu eksekusi pada skala $n = 100$ hingga $100.000$ node lengkap dengan kartu statistik dan grafik garis.
+* **Simulasi:** Animasi pohon biner mini yang memperlihatkan alur penelusuran Preorder secara visual.
+
+| Hasil Benchmark & Grafik | Simulasi Visualisasi Tree |
+| :---: | :---: |
+| <img width="420" alt="Benchmark dan Grafik" src="https://github.com/user-attachments/assets/ce43cbab-9963-46b7-ac2b-2e0efee1ae0c" /> | <img width="420" alt="Simulasi Pohon Biner" src="https://github.com/user-attachments/assets/17f75dc2-950e-44c6-a892-1a99076a994c" /> |
+
+---
+
+### 6. Export Hasil Benchmark ke CSV
+Mengunduh tabel hasil pengujian waktu eksekusi ke dalam file `.csv`.
+
+| Tombol Export CSV | File Hasil Unduhan |
+| :---: | :---: |
+| <img width="450" alt="Export CSV" src="https://github.com/user-attachments/assets/73a52fff-b7dc-4594-aca1-629822bf7335" /> | <img width="380" alt="File CSV Terunduh" src="https://github.com/user-attachments/assets/31b922ab-8839-49bf-afd3-8cc02d0c5cfd" /> |
 
 ## 6. Perbandingan Running Time
 Iteratif

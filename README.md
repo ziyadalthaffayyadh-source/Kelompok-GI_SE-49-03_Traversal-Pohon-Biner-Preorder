@@ -146,5 +146,5 @@ Namun, pada ukuran masukan besar (n = 50.000$ dan n = 100.000), grafik hasil emp
 
 Secara keseluruhan, hasil empiris tetap selaras dengan teori bahwa kedua algoritma memiliki efisiensi dasar yang sangat tinggi, terbukti dari waktu eksekusi yang masih berada di bawah 10 milidetik bahkan hingga $100.000$ data. Perbedaan utamanya terletak pada aspek keandalan memori: meskipun rekursif lebih ringkas secara penulisan, Preorder Iteratif tetap lebih direkomendasikan untuk skenario nyata berskala besar karena mampu menghindari risiko Stack Overflow akibat keterbatasan kapasitas call stack bawaan sistem.
 
-*Referensi
+#Referensi
 kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products

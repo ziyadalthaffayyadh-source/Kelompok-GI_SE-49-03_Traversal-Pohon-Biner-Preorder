@@ -131,3 +131,20 @@ Rekursif
 <img width="731" height="489" alt="image" src="https://github.com/user-attachments/assets/896228a4-08aa-4ffd-8e57-6371a010d1aa" />
 <img width="734" height="245" alt="image" src="https://github.com/user-attachments/assets/df87b5f2-a28f-42c7-982e-64873056f33d" />
 
+#Tabel kelas kompleksitas masing masing algoritma
+| Algoritma | Kompleksitas Waktu | Kompleksitas Ruang | Keterangan Mekanisme |
+| :--- | :---: | :---: | :--- |
+| Preorder Rekursif | O(n) | O(h) (Worst Case: O(n)) | Menggunakan call stack bawaan sistem untuk melacak simpul yang belum dikunjungi. |
+| Preorder Iteratif | O(n) | O(h) (Worst Case: O(n)) | Menggunakan struktur data stack eksplisit yang dikelola secara manual di memori heap. |
+
+# Analisis perbandingan kedua algoritma
+Kedua algoritma sama sama memiliki kompleksitas waktu O(n)(karena wajib mengunjungi seluruh simpul tepat satu kali) dan kompleksitas ruang O(h) O(log n) pada pohon seimbang hingga O(n) pada pohon miring. Dengan demikian, teori memprediksi bahwa seiring bertambahnya ukuran masukan (n), waktu eksekusi kedua algoritma seharusnya meningkat secara bertahap dan proporsional tanpa lonjakan ekstrem.
+
+performa kedua algoritma pada ukuran masukan kecil hingga menengah (n = 100 hingga n = 10.000) menunjukkan kesesuaian yang cukup baik dengan teori. Kedua metode berjalan sangat cepat di kisaran 0.0000 ms hingga 0.2000 ms. Pada rentang ini, versi iteratif terlihat sedikit lebih unggul dan stabil tetap tercatat 0.0000 ms hingga n = 5.000 dan baru naik menjadi 0.1000 ms pada n = 10.000 karena tidak terbebani oleh overhead pembuatan stack frame dari pemanggilan fungsi berulang seperti yang terjadi pada versi rekursif.
+
+Namun, pada ukuran masukan besar (n = 50.000$ dan n = 100.000), grafik hasil empiris mulai menyimpang dari garis linear murni yang diprediksi teori. Pada Preorder Rekursif, waktu eksekusi melonjak tajam ke 6.2000 ms di $n = 50.000$, namun justru turun drastis menjadi 1.7000 ms di n = 100.000. Sementara itu, pada Preorder Iteratif, waktu eksekusi masih sangat cepat di n = 50.000 (0.9000 ms), tetapi melonjak lebih dari enam kali lipat menjadi 6.1000 ms saat ukuran masukan hanya digandakan menjadi n = 100.000.
+
+Secara keseluruhan, hasil empiris tetap selaras dengan teori bahwa kedua algoritma memiliki efisiensi dasar yang sangat tinggi, terbukti dari waktu eksekusi yang masih berada di bawah 10 milidetik bahkan hingga $100.000$ data. Perbedaan utamanya terletak pada aspek keandalan memori: meskipun rekursif lebih ringkas secara penulisan, Preorder Iteratif tetap lebih direkomendasikan untuk skenario nyata berskala besar karena mampu menghindari risiko Stack Overflow akibat keterbatasan kapasitas call stack bawaan sistem.
+
+*Referensi
+kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products
